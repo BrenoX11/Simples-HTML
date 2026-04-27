@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Simples HTML</title>
+</head>
+<body>
+    <section class="Secao01">
+        <p class="Welcome">Bem-Vindo ao meu portfólio básico!</p>
+        <button class="theme" onclick="toggleTheme()">
+            <span class="icon">🌙</span>
+        </button>
+    </section>
+    <section class="Titulo">
+        <h1>Breno Ferreira da Silva</h1>
+        <img src="imgs/Perfil2026.jpeg" class="FotoPerfil">
+    </section>
+    <section class="SobreMim">
+        <h1>Sobre Mim</h1>
+        <p>Olá! Meu nome é <strong>Breno Ferreira da Silva</strong>, tenho <strong>25 anos</strong>  e sou um profissional apaixonado por tecnologia, design e criatividade. Minha jornada começou na infância, em meio aos computadores de uma lan house familiar, onde descobri minha paixão por criar e resolver problemas através das ferramentas digitais.</p>
+    </section>
+    <section class="Habilidades">
+        <h1>Habilidades</h1>
+            <ul type="square">
+                <li> HyperText Markup Language (HTML)</li>
+                <li>Cascading Style Sheets (CSS)</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Photoshop</li>
+                <li>Illustrator</li>
+            </ul>
+    </section>
+    <section class="Contato">
+        <h1>Contato</h1>
+    <ul type="circle">
+        <li>Email: breno.x377@gmail.com</li>
+        <li>Telefone: 55+ (48) 99671-6837</li>
+        <li>LinkedIn: linkedin.com/in/breno-ferreira-da-silva-641366257</li>
+    </ul>
+    </section>
+</body>
+<script>
+function toggleTheme() {
+    const body = document.body;
+    const icon = document.querySelector(".icon");
+    
+    document.body.classList.toggle("light");
+
+    if (document.body.classList.contains("light")) {
+        icon.textContent = "☀️";
+        localStorage.setItem("theme", "light");
+    } else {
+        icon.textContent = "🌙";
+        localStorage.setItem("theme", "dark");
+    }
+}
+
+// Carregar tema salvo
+window.onload = function() {
+    const theme = localStorage.getItem("theme");
+    const icon = document.querySelector(".icon");
+
+    if (theme === "light") {
+        document.body.classList.add("light");
+        icon.textContent = "☀️";
+    }   else {
+        icon.textContent = "🌙";
+    }
+}
+</script>
+</html>
